@@ -31,25 +31,19 @@ bool my_cmp (const std::string& s1, const std::string& s2)
 {
 	auto [it1, dot_it1] = split(s1);
     std::string base_name1 = std::string(s1.begin(), it1);
-    std::string num1 = std::string(it1, dot_it1);
-    std::string sub_num1 = std::string(
-        ( dot_it1 != s1.end() ) ? (dot_it1 + 1) : dot_it1,
-        s1.end()
-    );
 
 	auto [it2, dot_it2] = split(s2);
     std::string base_name2 = std::string(s2.begin(), it2);
-    std::string num2 = std::string(it2, dot_it2);
-    std::string sub_num2 = std::string(
-        ( dot_it2 != s2.end() ) ? (dot_it2 + 1) : dot_it2,
-        s2.end()
-    );
 
 	if ( base_name1 != base_name2 )
 	{
 		return base_name1 < base_name2;
 	}
 	
+
+    std::string num1 = std::string(it1, dot_it1);
+    std::string num2 = std::string(it2, dot_it2);
+
 	if ( num1 != num2 )
 	{
 		return
@@ -57,12 +51,59 @@ bool my_cmp (const std::string& s1, const std::string& s2)
 			( ( num2 != "" ) ? std::stoi(num2) : -1 );
 	}
 
+
+    std::string sub_num1 = std::string(
+        ( dot_it1 != s1.end() ) ? (dot_it1 + 1) : dot_it1,
+        s1.end()
+    );
+    std::string sub_num2 = std::string(
+        ( dot_it2 != s2.end() ) ? (dot_it2 + 1) : dot_it2,
+        s2.end()
+    );
+
 	return
 		( ( sub_num1 != "" ) ? std::stoi(sub_num1) : -1 ) <
 		( ( sub_num2 != "" ) ? std::stoi(sub_num2) : -1 );
 	
 }
 
+
+bool my_cmp2 (const std::string& s1, const std::string& s2)
+{
+	auto [it1, dot_it1] = split(s1);
+    std::string base_name1 = std::string(s1.begin(), it1);
+
+	auto [it2, dot_it2] = split(s2);
+    std::string base_name2 = std::string(s2.begin(), it2);
+
+	if ( base_name1 != base_name2 )
+	{
+		return base_name1 < base_name2;
+	}
+	
+
+    std::string num1 = std::string(it1, dot_it1);
+    std::string num2 = std::string(it2, dot_it2);
+
+	if ( num1 != num2 )
+	{
+		return
+			( ( num1 != "" ) ? std::stoi(num1) : -1 ) <
+			( ( num2 != "" ) ? std::stoi(num2) : -1 );
+	}
+
+
+    std::string postfix1 = std::string(
+        ( dot_it1 != s1.end() ) ? (dot_it1 + 1) : dot_it1,
+        s1.end()
+    );
+    std::string postfix2 = std::string(
+        ( dot_it2 != s2.end() ) ? (dot_it2 + 1) : dot_it2,
+        s2.end()
+    );
+
+	return (postfix1 != postfix2) ? my_cmp2(postfix1, postfix2) : false;
+}
 
 int main()
 {
@@ -74,7 +115,7 @@ int main()
         "eth1",
         "eth9",
         "wlan4",
-        "eth8",
+        "eth08",
         "eth2",
         "eth13",
         "wlan6.11",
@@ -91,7 +132,7 @@ int main()
         "wlan4",
         "eth11.11",
         "eth12.12",
-        "eth8",
+        "eth08",
         "eth2",
         "eth13",
         "wlan10",
@@ -112,7 +153,7 @@ int main()
         "228",
         "",
         "eth0.123",
-        "eth5.123",
+        "eth05.123",
         "eth9.123",
         "eth228.123",
         "eth.123",
@@ -124,6 +165,7 @@ int main()
 		"."
     }; 
 
+	my_cmp2("","");
     for (const auto& s : vec)
     {
         std::cout << s << std::endl;
@@ -131,7 +173,7 @@ int main()
 
     std::cout << "###############################" << std::endl;
  
-    std::sort(vec.begin(), vec.end(), my_cmp);
+    std::sort(vec.begin(), vec.end(), my_cmp2);
 
     for (const auto& s : vec)
     {
