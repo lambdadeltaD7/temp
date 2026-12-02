@@ -3,7 +3,13 @@
 #include <string>
 #include <algorithm>
 
-void parse_name (const std::string& s)
+
+std::pair
+<
+	std::string::const_iterator,
+	std::string::const_iterator
+>
+split(const std::string& s)
 {
     auto dot_it = s.begin();
     while( (dot_it != s.end()) && (*dot_it != '.')  )
@@ -17,31 +23,65 @@ void parse_name (const std::string& s)
     {
         --it;
     }
-
-    std::string base_name1 = std::string(s.begin(), it);
-    std::string num1 = std::string(it, dot_it);
-    std::string sub_num1 = std::string(
-        ( dot_it != s.end() ) ? (dot_it + 1) : dot_it,
-        s.end()
-    );
-    
-    std::cout << "s = " << s << std::endl; 
-    std::cout << "base_name = " << base_name1 << std::endl; 
-    std::cout << "num = " << num1 << std::endl; 
-    std::cout << "sub_num = " << sub_num1 << std::endl; 
+	
+	return std::pair{it, dot_it};
 }
 
-
-bool my_cmp(const std::string& s1, const std::string& s2)
+bool my_cmp (const std::string& s1, const std::string& s2)
 {
-    return s1 < s2;
+	auto [it1, dot_it1] = split(s1);
+    std::string base_name1 = std::string(s1.begin(), it1);
+    std::string num1 = std::string(it1, dot_it1);
+    std::string sub_num1 = std::string(
+        ( dot_it1 != s1.end() ) ? (dot_it1 + 1) : dot_it1,
+        s1.end()
+    );
+
+	auto [it2, dot_it2] = split(s2);
+    std::string base_name2 = std::string(s2.begin(), it2);
+    std::string num2 = std::string(it2, dot_it2);
+    std::string sub_num2 = std::string(
+        ( dot_it2 != s2.end() ) ? (dot_it2 + 1) : dot_it2,
+        s2.end()
+    );
+
+	if ( base_name1 != base_name2 )
+	{
+		return base_name1 < base_name2;
+	}
+	
+	if ( num1 != num2 )
+	{
+		return
+			( ( num1 != "" ) ? std::stoi(num1) : -1 ) <
+			( ( num2 != "" ) ? std::stoi(num2) : -1 );
+	}
+
+	return
+		( ( sub_num1 != "" ) ? std::stoi(sub_num1) : -1 ) <
+		( ( sub_num2 != "" ) ? std::stoi(sub_num2) : -1 );
+	
 }
 
 
 int main()
 {
-/*
     std::vector<std::string> vec {
+        "et1h0",
+        "eth32",
+        "wlan6.10",
+        "eth6.20",
+        "eth1",
+        "eth9",
+        "wlan4",
+        "eth8",
+        "eth2",
+        "eth13",
+        "wlan6.11",
+		"wlan6.9",
+        "eth11.12",
+        "eth12.13",
+        "wlan",
         "eth0",
         "eth3",
         "wlan6",
@@ -49,6 +89,8 @@ int main()
         "eth1",
         "eth9",
         "wlan4",
+        "eth11.11",
+        "eth12.12",
         "eth8",
         "eth2",
         "eth13",
@@ -56,13 +98,12 @@ int main()
         "eth11",
         "eth12",
         "wlan",
-        "eth"
-    }; 
-*/  
-    std::vector<std::string> vec {
+        "eth",
         "eth0",
         "eth5",
         "eth9",
+        "eth11.10",
+        "eth12.11",
         "eth228",
         "eth",
         "eth56ETH228",
@@ -79,17 +120,16 @@ int main()
         "eth56ETH.123",
         "2.123",
         "228.123",
-        ".123"
+        ".123",
+		"."
     }; 
 
     for (const auto& s : vec)
     {
-        parse_name(s);
-        std::cout << std::endl;
-        //std::cout << s << std::endl;
+        std::cout << s << std::endl;
     }
-/*
-    std::cout << std::endl;
+
+    std::cout << "###############################" << std::endl;
  
     std::sort(vec.begin(), vec.end(), my_cmp);
 
@@ -99,6 +139,6 @@ int main()
     }
 
     return 0;
-*/
+
 }
 
